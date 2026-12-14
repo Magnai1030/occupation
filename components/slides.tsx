@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Content } from "@/content";
-import CodeEmojis from "./CodeEmojis";
+import FaceCycle from "./FaceCycle";
 
 export type Mode = "scroll" | "present";
 
@@ -54,6 +54,7 @@ export function buildSlides(c: Content, mode: Mode): Slide[] {
       kind: "hero",
       content: (
         <>
+          <FaceCycle />
           <p className="kicker">
             {c.profile.name} · {c.profile.occupation}
           </p>
@@ -71,7 +72,6 @@ export function buildSlides(c: Content, mode: Mode): Slide[] {
           ) : (
             <p className="hint">{c.ui.navHint}</p>
           )}
-          <CodeEmojis />
         </>
       ),
     },

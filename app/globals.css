@@ -213,42 +213,27 @@ blockquote {
     var(--bg);
 }
 
-/* Floating code emojis on the first screen */
-.s-hero { position: relative; overflow: hidden; }
-.s-hero > .inner > :not(.emoji-field) { position: relative; z-index: 1; }
-.emoji-field { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.emoji-field span {
-  position: absolute;
-  bottom: -4rem;
-  line-height: 1;
-  font-size: calc(var(--size) * 1rem);
-  opacity: 0;
-  animation: emoji-float linear infinite;
-  will-change: transform, opacity;
+/* ASCII face that changes on the first screen */
+.face {
+  font-family: var(--font-mono), "Hiragino Sans", "Noto Sans JP", "Segoe UI Symbol", monospace;
+  font-size: clamp(1.6rem, 6vw, 3.5rem);
+  line-height: 1.2;
+  height: 1.2em;
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  white-space: nowrap;
 }
-.emoji-field .glyph { font-family: var(--font-mono), monospace; font-weight: 700; color: var(--accent); }
-.emoji-field .glyph:nth-child(3n) { color: var(--accent-2); }
-@keyframes emoji-float {
-  0% { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
-  10% { opacity: 0.45; }
-  50% { transform: translate(var(--sway), -55vh) rotate(8deg); }
-  85% { opacity: 0.35; }
-  100% { transform: translate(0, -115vh) rotate(-8deg); opacity: 0; }
+.face span {
+  display: inline-block;
+  animation: face-in 0.6s var(--ease) both;
 }
-@media (max-width: 640px) {
-  /* Narrow screens: emojis overlap text more, so keep them smaller and fainter */
-  .emoji-field span { font-size: calc(var(--size) * 0.7rem); animation-name: emoji-float-soft; }
-  .slide { padding-bottom: 6.5rem; }
-}
-@keyframes emoji-float-soft {
-  0% { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
-  10% { opacity: 0.22; }
-  50% { transform: translate(var(--sway), -55vh) rotate(8deg); }
-  85% { opacity: 0.18; }
-  100% { transform: translate(0, -115vh) rotate(-8deg); opacity: 0; }
+@keyframes face-in {
+  0% { opacity: 0; transform: translateY(0.6em) scale(0.85); filter: blur(6px); }
+  60% { opacity: 1; transform: translateY(-0.06em) scale(1.04); filter: blur(0); }
+  100% { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .emoji-field { display: none; }
+  .face span { animation: none; }
 }
 
 /* ---------- Scroll view ---------- */
